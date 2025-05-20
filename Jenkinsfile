@@ -16,7 +16,7 @@ pipeline {
                 cleanWs()
             }
         }
-        
+
         stage('Checkout') {
             steps {
                 git branch: 'master', url: 'https://github.com/hitibash/Devops-demo.git'
@@ -36,9 +36,8 @@ pipeline {
                 withCredentials([file(credentialsId: 'ENV_DB_CRED', variable: 'ENV_FILE')]) {
                     sh '''
                         cp "$ENV_FILE" .env || exit 1
-                        chmod +x service-healthy.sh
-                        docker compose up --build --abort-on-container-exit --exit-code-from web
-                        docker compose down -v
+                        docker compose up --build --abort-on-container-exit --exit-code-from test
+                        docker compose down --volumes --remove-orphans
                     '''
                 }
             }
