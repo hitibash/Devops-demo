@@ -76,5 +76,16 @@ pipeline {
                 }
             }
         }
+        stage('Deploy to K3s') {
+            steps {
+                sh '''
+                    sed "s/__BUILD_NUMBER__/$BUILD_NUMBER/" k3s/deployment.template.yaml > k3s/deployment.yaml
+                    kubectl apply -f k3s/configmap.yaml
+                    kubectl apply -f k3s/deployment.yaml
+                    kubectl apply -f k3s/service.yaml
+                '''
+            }
+        }
+
     }
 }
