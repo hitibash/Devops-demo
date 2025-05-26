@@ -19,11 +19,20 @@ spec:
         - containerPort: 5000
         env:
         - name: DB_HOST
-          value: "mysql"
+          valueFrom:
+            secretKeyRef:
+              name: mysql-secret
+              key: MYSQL_HOST
         - name: DB_PORT
-          value: "3306"
+          valueFrom:
+            secretKeyRef:
+              name: mysql-secret
+              key: MYSQL_PORT
         - name: DB_NAME
-          value: "todo_app"
+          valueFrom:
+            secretKeyRef:
+              name: mysql-secret
+              key: MYSQL_DATABASE
         - name: DB_USER
           valueFrom:
             secretKeyRef:
